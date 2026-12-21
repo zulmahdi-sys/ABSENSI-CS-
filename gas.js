@@ -1,6 +1,6 @@
 'use strict';
 
-const DEFAULT_GAS_WEB_APP_URL = 'https://script.google.com/a/macros/ar-raniry.ac.id/s/AKfycbzZtsU4kanw7cwjv_X0RdI6R_v3ZSu_mc0eOazPM9f-jRH0TTqRBfzjkczR1tvyoPXS/exec';
+const DEFAULT_GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzZtsU4kanw7cwjv_X0RdI6R_v3ZSu_mc0eOazPM9f-jRH0TTqRBfzjkczR1tvyoPXS/exec';
 
 module.exports = async function (req, res) {
   if (req.method !== 'POST') {
@@ -30,8 +30,8 @@ module.exports = async function (req, res) {
   const isStandardWebAppPath = /^\/macros\/s\/[A-Za-z0-9_-]+\/exec\/?$/.test(endpointUrl.pathname);
   const isDomainScopedWebAppPath = /^\/a\/macros\/[A-Za-z0-9.-]+\/s\/[A-Za-z0-9_-]+\/exec\/?$/.test(endpointUrl.pathname);
   if (endpointUrl.protocol !== 'https:' ||
-      endpointUrl.hostname !== 'script.google.com' ||
-      (!isStandardWebAppPath && !isDomainScopedWebAppPath)) {
+    endpointUrl.hostname !== 'script.google.com' ||
+    (!isStandardWebAppPath && !isDomainScopedWebAppPath)) {
     return res.status(500).json({ error: 'GAS_WEB_APP_URL harus berupa URL Web App Google Apps Script.' });
   }
 
@@ -64,10 +64,13 @@ module.exports = async function (req, res) {
     } catch (error) {
       console.error('Apps Script returned a non-JSON response:', upstream.status, upstream.headers.get('content-type'));
       const missingDeployment = /the page could not be found|page not found|script is not available/i.test(text);
+      const missingDoPost = /fungsi skrip tidak ditemukan:\s*doPost/i.test(text);
       return res.status(502).json({
-        error: missingDeployment
-          ? 'Web App Apps Script tidak ditemukan. Periksa GAS_WEB_APP_URL dan deploy ulang Apps Script sebagai Web App.'
-          : 'Apps Script mengembalikan respons non-JSON. Periksa URL dan akses deployment Web App.'
+        error: missingDoPost
+          ? 'Versi Apps Script pada URL ini belum memiliki doPost. Simpan Code.gs terbaru lalu terbitkan versi deployment baru.'
+          : missingDeployment
+            ? 'Web App Apps Script tidak ditemukan. Periksa GAS_WEB_APP_URL dan deploy ulang Apps Script sebagai Web App.'
+            : 'Apps Script mengembalikan respons non-JSON. Periksa URL dan akses deployment Web App.'
       });
     }
 
