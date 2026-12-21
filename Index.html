@@ -1913,7 +1913,11 @@
             [5.5775281, 95.3695995], [5.5756408, 95.3703566]
         ];
         const HAS_NATIVE_GAS = typeof google !== 'undefined' && google.script && google.script.run;
-        const IS_VERCEL_BACKEND_ENVIRONMENT = !HAS_NATIVE_GAS && window.location.protocol !== 'file:';
+        const LOCAL_PREVIEW_HOSTS = ['localhost', '127.0.0.1', '::1'];
+        const IS_LOCAL_PREVIEW = LOCAL_PREVIEW_HOSTS.indexOf(window.location.hostname) !== -1;
+        const IS_VERCEL_BACKEND_ENVIRONMENT = !HAS_NATIVE_GAS &&
+            window.location.protocol !== 'file:' &&
+            (!IS_LOCAL_PREVIEW || window.location.port === '3000' || window.location.port === '3001');
 
         function createVercelScriptRunner(successHandler, failureHandler) {
             return new Proxy({}, {
@@ -1943,7 +1947,19 @@
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ method: method, args: args, sessionToken: sessionToken })
             }).then(function (response) {
-                return response.json().then(function (payload) {
+                return response.text().then(function (text) {
+                    let payload;
+                    try {
+                        payload = JSON.parse(text);
+                    } catch (parseError) {
+                        const isMissingRoute = response.status === 404 || /the page could not be found/i.test(text);
+                        const message = isMissingRoute
+                            ? 'Route /api/gas tidak ditemukan. Gunakan Vercel atau jalankan pratinjau dengan vercel dev.'
+                            : 'Server API mengirim respons non-JSON (HTTP ' + response.status + '). Pastikan route /api/gas aktif.';
+                        const error = new Error(message);
+                        error.status = response.status;
+                        throw error;
+                    }
                     if (!response.ok) {
                         const error = new Error(payload.error || 'Permintaan ke server gagal.');
                         error.status = response.status;
