@@ -816,10 +816,18 @@ function getLoginBackgroundFolder_() {
     properties.setProperty('UIN_LOGIN_BACKGROUND_FOLDER_ID', LOGIN_BACKGROUND_FOLDER_ID);
     return folder;
   } catch (error) {
+    const detail = String(error && error.message ? error.message : error);
+    if (/You do not have permission to call DriveApp|Anda tidak memiliki izin untuk memanggil DriveApp|authorization is required|izin yang diperlukan/i.test(detail)) {
+      throw new Error(
+        'Scope Google Drive belum diaktifkan atau diotorisasi. Tambahkan https://www.googleapis.com/auth/drive pada manifest, ' +
+        'jalankan verifyLoginBackgroundFolderAccess() dari editor Apps Script sebagai pemilik, setujui akses Drive, ' +
+        'lalu terbitkan versi deployment baru. Detail: ' + detail
+      );
+    }
     throw new Error(
       'Akun pemilik deployment Apps Script tidak dapat mengakses folder Drive. ' +
       'Bagikan folder kepada akun tersebut sebagai Editor. Detail: ' +
-      String(error && error.message ? error.message : error)
+      detail
     );
   }
 }
