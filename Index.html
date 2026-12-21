@@ -484,16 +484,23 @@
                     style="background: linear-gradient(125deg, rgba(0, 60, 32, 0.72), rgba(15, 23, 42, 0.38) 55%, rgba(0, 60, 32, 0.58));">
                 </div>
             </div>
-            <div class="relative z-10 w-full max-w-6xl grid grid-cols-2 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 md:gap-6">
+            <div class="relative z-10 w-full max-w-6xl grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 md:gap-6">
                 <div class="order-1 md:justify-self-end w-full max-w-xs rounded-2xl border border-white/60 bg-white/90 p-4 text-center shadow-lg backdrop-blur-sm sm:p-5">
                     <div class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-uin-green sm:text-xs">
-                        <i class="fa-regular fa-clock mr-1"></i> Waktu Banda Aceh
+                        <i class="fa-regular fa-calendar-days mr-1"></i> Hari & Tanggal
                     </div>
-                    <div id="login-clock" class="mt-2 text-xl font-black tracking-wider text-gray-900 sm:text-2xl"
-                        aria-live="off">00:00:00</div>
-                    <div class="mt-1 text-[10px] font-semibold text-gray-500">WIB (UTC+7)</div>
+                    <div id="login-date" class="mt-2 text-sm font-black leading-snug text-gray-900 sm:text-base"
+                        aria-live="off">Senin, 21 Desember 2026</div>
+                    <div class="mt-4 border-t border-gray-200 pt-3">
+                        <div class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-uin-green sm:text-xs">
+                            <i class="fa-regular fa-clock mr-1"></i> Waktu Banda Aceh
+                        </div>
+                        <div id="login-clock" class="mt-1 text-xl font-black tracking-wider text-gray-900 sm:text-2xl"
+                            aria-live="off">00:00:00</div>
+                        <div class="mt-1 text-[10px] font-semibold text-gray-500">WIB (UTC+7)</div>
+                    </div>
                 </div>
-                <div class="order-3 col-span-2 w-full max-w-md justify-self-center overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-xl md:order-2 md:col-span-1">
+                <div class="order-2 col-span-1 w-full max-w-md justify-self-center overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-xl md:col-span-1">
                     <div class="bg-uin-green p-8 text-center border-b border-uin-gold flex flex-col items-center">
                         <img src="https://upload.wikimedia.org/wikipedia/commons/a/af/Lambang_UIN_Ar-Raniry.png"
                             alt="Logo UIN"
@@ -546,16 +553,8 @@
                         </button>
                     </form>
                 </div>
-                <div class="order-2 md:order-3 md:justify-self-start w-full max-w-xs rounded-2xl border border-white/60 bg-white/90 p-4 text-center shadow-lg backdrop-blur-sm sm:p-5">
-                    <div class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-uin-green sm:text-xs">
-                        <i class="fa-regular fa-calendar-days mr-1"></i> Hari & Tanggal
-                    </div>
-                    <div id="login-date" class="mt-2 text-sm font-black leading-snug text-gray-900 sm:text-base"
-                        aria-live="off">Senin, 21 Desember 2026</div>
-                    <div class="mt-1 text-[10px] font-semibold text-gray-500">Banda Aceh</div>
-                </div>
                 <div id="login-holiday-banner"
-                    class="today-holiday-banner hidden order-4 col-span-2 md:col-span-3 rounded-2xl border border-amber-300 bg-amber-50/95 px-5 py-4 text-center text-amber-950 shadow-lg md:mx-auto md:w-full md:max-w-3xl"
+                    class="today-holiday-banner hidden order-3 col-span-1 md:col-span-3 rounded-2xl border border-amber-300 bg-amber-50/95 px-5 py-4 text-center text-amber-950 shadow-lg md:mx-auto md:w-full md:max-w-3xl"
                     role="status" aria-live="polite"></div>
             </div>
         </section>
