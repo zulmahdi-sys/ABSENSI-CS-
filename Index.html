@@ -91,23 +91,24 @@
                 -webkit-overflow-scrolling: touch;
             }
 
-            #page-admin aside nav > button {
+            #page-admin aside nav>button {
                 flex: 0 0 auto;
                 width: max-content;
                 white-space: nowrap;
             }
 
-            #page-admin aside nav > * {
+            #page-admin aside nav>* {
                 margin-block-start: 0;
                 margin-block-end: 0;
             }
 
-            #page-admin aside nav > div {
+            #page-admin aside nav>div {
                 display: none;
             }
         }
 
         @media (max-width: 767px) {
+
             input:not([type="checkbox"]):not([type="radio"]),
             select,
             textarea {
@@ -126,8 +127,8 @@
                 padding: 0.75rem;
             }
 
-            #modal-petugas > div,
-            #modal-confirm > div {
+            #modal-petugas>div,
+            #modal-confirm>div {
                 max-height: calc(100vh - 1.5rem);
                 max-height: calc(100dvh - 1.5rem);
                 overflow-y: auto;
@@ -443,15 +444,20 @@
     </div>
 
     <!-- HEADER UTAMA BRANDING -->
-    <header class="bg-uin-green text-white py-2 px-3 shadow-md border-b-2 border-uin-gold sm:py-4 sm:px-6 sm:border-b-4">
+    <header
+        class="bg-uin-green text-white py-2 px-3 shadow-md border-b-2 border-uin-gold sm:py-4 sm:px-6 sm:border-b-4">
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2 sm:gap-4">
             <div class="flex items-center gap-3">
                 <img src="https://upload.wikimedia.org/wikipedia/commons/a/af/Lambang_UIN_Ar-Raniry.png" alt="Logo UIN"
                     class="w-9 h-9 object-contain bg-white p-1 rounded-full border-2 border-uin-gold shadow-md sm:w-12 sm:h-12">
                 <div>
-                    <h1 class="font-extrabold text-[11px] leading-tight tracking-normal sm:text-lg sm:tracking-wide md:text-xl">E-ABSENSI ONLINE PETUGAS PADA SUBBAGIAN
+                    <h1
+                        class="font-extrabold text-[11px] leading-tight tracking-normal sm:text-lg sm:tracking-wide md:text-xl">
+                        E-ABSENSI ONLINE PETUGAS PADA SUBBAGIAN
                         RUMAH TANGGA</h1>
-                    <p class="text-[9px] text-uin-gold font-semibold uppercase tracking-wide sm:text-xs sm:tracking-wider">UIN Ar-Raniry Banda Aceh</p>
+                    <p
+                        class="text-[9px] text-uin-gold font-semibold uppercase tracking-wide sm:text-xs sm:tracking-wider">
+                        UIN Ar-Raniry Banda Aceh</p>
                 </div>
             </div>
             <div id="header-user-info" class="hidden flex items-center gap-3">
@@ -477,15 +483,18 @@
     <main class="flex-grow flex flex-col">
 
         <!-- 1. HALAMAN LOGIN -->
-        <section id="page-login" class="relative isolate flex-grow flex items-center justify-center p-4 overflow-hidden">
+        <section id="page-login"
+            class="relative isolate flex-grow flex items-center justify-center p-4 overflow-hidden">
             <div id="login-background-layer" class="hidden absolute inset-0 pointer-events-none">
                 <img id="login-background-image" class="w-full h-full object-cover" alt="">
                 <div class="absolute inset-0"
                     style="background: linear-gradient(125deg, rgba(0, 60, 32, 0.72), rgba(15, 23, 42, 0.38) 55%, rgba(0, 60, 32, 0.58));">
                 </div>
             </div>
-            <div class="relative z-10 w-full max-w-6xl grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 md:gap-6">
-                <div class="order-1 md:justify-self-end w-full max-w-xs rounded-2xl border border-white/60 bg-white/90 p-4 text-center shadow-lg backdrop-blur-sm sm:p-5">
+            <div
+                class="relative z-10 w-full max-w-6xl grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 md:gap-6">
+                <div
+                    class="order-1 md:justify-self-end w-full max-w-xs rounded-2xl border border-white/60 bg-white/90 p-4 text-center shadow-lg backdrop-blur-sm sm:p-5">
                     <div class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-uin-green sm:text-xs">
                         <i class="fa-regular fa-calendar-days mr-1"></i> Hari & Tanggal
                     </div>
@@ -500,7 +509,8 @@
                         <div class="mt-1 text-[10px] font-semibold text-gray-500">WIB (UTC+7)</div>
                     </div>
                 </div>
-                <div class="order-2 col-span-1 w-full max-w-md justify-self-center overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-xl md:col-span-1">
+                <div
+                    class="order-2 col-span-1 w-full max-w-md justify-self-center overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-xl md:col-span-1">
                     <div class="bg-uin-green p-8 text-center border-b border-uin-gold flex flex-col items-center">
                         <img src="https://upload.wikimedia.org/wikipedia/commons/a/af/Lambang_UIN_Ar-Raniry.png"
                             alt="Logo UIN"
@@ -684,7 +694,9 @@
                         </div>
                         <p class="text-xs text-slate-500">
                             GPS wajib aktif. Absensi masuk dan pulang hanya diterima di area kampus UIN Ar-Raniry.
-                            Batas area dari <a class="text-emerald-700 underline" href="https://www.openstreetmap.org/way/301920661" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>.
+                            Batas area dari <a class="text-emerald-700 underline"
+                                href="https://www.openstreetmap.org/way/301920661" target="_blank"
+                                rel="noopener noreferrer">OpenStreetMap</a>.
                         </p>
 
                         <div class="mt-4">
@@ -1156,7 +1168,8 @@
                         <div id="monthly-holiday-summary"
                             class="hidden mb-4 p-4 bg-red-50 border border-red-200 rounded-xl text-red-700 text-xs font-semibold">
                             <h4 class="font-bold border-b border-red-200 pb-1 mb-1.5 flex items-center gap-2">
-                                <i class="fa-solid fa-calendar-day text-sm"></i> Hari Libur Nasional & Cuti Bersama Bulan Ini:
+                                <i class="fa-solid fa-calendar-day text-sm"></i> Hari Libur Nasional & Cuti Bersama
+                                Bulan Ini:
                             </h4>
                             <ul id="monthly-holiday-list" class="list-disc pl-5 space-y-1"></ul>
                         </div>
@@ -1644,10 +1657,13 @@
                             Unggah JPG untuk mengganti latar belakang. Gradien hijau-gelap otomatis ditambahkan agar
                             tampilan tetap nyaman dibaca. Maksimal ukuran hasil 1,5 MB.
                         </p>
-                        <div id="login-background-admin-preview" class="hidden mb-5 overflow-hidden rounded-xl border border-gray-200">
-                            <img id="login-background-admin-image" class="h-48 w-full object-cover" alt="Pratinjau latar belakang login">
+                        <div id="login-background-admin-preview"
+                            class="hidden mb-5 overflow-hidden rounded-xl border border-gray-200">
+                            <img id="login-background-admin-image" class="h-48 w-full object-cover"
+                                alt="Pratinjau latar belakang login">
                         </div>
-                        <label for="setting-login-background" class="block text-xs font-bold text-gray-500 uppercase mb-2">
+                        <label for="setting-login-background"
+                            class="block text-xs font-bold text-gray-500 uppercase mb-2">
                             Pilih gambar JPG
                         </label>
                         <input type="file" id="setting-login-background" accept=".jpg,.jpeg,image/jpeg"
@@ -1688,9 +1704,11 @@
                     <div class="text-center md:text-right">
                         <div id="tv-clock" class="text-4xl font-black text-white tracking-widest">00:00:00</div>
                         <div id="tv-date" class="text-sm font-semibold text-uin-gold">Sabtu, 11 Juli 2026</div>
-                        <div class="mt-1 flex items-center justify-center gap-1.5 text-[10px] font-semibold text-slate-400 md:justify-end">
+                        <div
+                            class="mt-1 flex items-center justify-center gap-1.5 text-[10px] font-semibold text-slate-400 md:justify-end">
                             <span id="tv-live-indicator" class="h-2 w-2 rounded-full bg-amber-400"></span>
-                            <span id="tv-refresh-status" role="status" aria-live="polite">Menunggu data monitor...</span>
+                            <span id="tv-refresh-status" role="status" aria-live="polite">Menunggu data
+                                monitor...</span>
                         </div>
                     </div>
                     <button id="btn-toggle-sound" onclick="toggleAudio()"
@@ -2142,19 +2160,19 @@
         function initLocalDB() {
             if (!localStorage.getItem('uin_users')) {
                 const dummyUsers = [
-                    {userId: 'USR001', username: 'dosen1', password: '123', fullName: 'Dr. T. M. Jamil, M.A.', role: 'user', department: 'Subbagian Rumah Tangga', assignedTasks: 'Kebersihan Kantor Rektorat Utama, Perawatan Taman, Membantu Administrasi Umum'},
-                    {userId: 'USR002', username: 'dosen2', password: '123', fullName: 'Prof. Dr. Syamsul Rijal, M.Ag.', role: 'user', department: 'Subbagian Rumah Tangga', assignedTasks: 'Pengawasan Kebersihan Gedung Pascasarjana'},
-                    {userId: 'USR003', username: 'dosen3', password: '123', fullName: 'Dra. Nurhayati, M.Ed.', role: 'user', department: 'Subbagian Rumah Tangga', assignedTasks: 'Tata Ruang Aula Biro Rektorat UIN'},
-                    {userId: 'USR019', username: 'petugas19', password: '123', fullName: 'Maulida', role: 'user', department: 'Subbagian Rumah Tangga', assignedTasks: 'Halaman Gedung, Trotoar dan Jalan Depan Pusat Pengembangan Bahasa Sebelah Timur'},
-                    {userId: 'USR031', username: 'petugas31', password: '123', fullName: 'Teuku Reza Aulia', role: 'user', department: 'Subbagian Rumah Tangga', assignedTasks: 'UPT. Percetakan'},
-                    {userId: 'ADM001', username: 'admin', password: '1122', fullName: 'Puskom Admin Rektorat', role: 'admin', department: 'Biro Kepegawaian', assignedTasks: 'Semua Akses Kontrol Sistem'}
+                    { userId: 'USR001', username: 'dosen1', password: '123', fullName: 'Dr. T. M. Jamil, M.A.', role: 'user', department: 'Subbagian Rumah Tangga', assignedTasks: 'Kebersihan Kantor Rektorat Utama, Perawatan Taman, Membantu Administrasi Umum' },
+                    { userId: 'USR002', username: 'dosen2', password: '123', fullName: 'Prof. Dr. Syamsul Rijal, M.Ag.', role: 'user', department: 'Subbagian Rumah Tangga', assignedTasks: 'Pengawasan Kebersihan Gedung Pascasarjana' },
+                    { userId: 'USR003', username: 'dosen3', password: '123', fullName: 'Dra. Nurhayati, M.Ed.', role: 'user', department: 'Subbagian Rumah Tangga', assignedTasks: 'Tata Ruang Aula Biro Rektorat UIN' },
+                    { userId: 'USR019', username: 'petugas19', password: '123', fullName: 'Maulida', role: 'user', department: 'Subbagian Rumah Tangga', assignedTasks: 'Halaman Gedung, Trotoar dan Jalan Depan Pusat Pengembangan Bahasa Sebelah Timur' },
+                    { userId: 'USR031', username: 'petugas31', password: '123', fullName: 'Teuku Reza Aulia', role: 'user', department: 'Subbagian Rumah Tangga', assignedTasks: 'UPT. Percetakan' },
+                    { userId: 'ADM001', username: 'admin', password: '1122', fullName: 'Puskom Admin Rektorat', role: 'admin', department: 'Biro Kepegawaian', assignedTasks: 'Semua Akses Kontrol Sistem' }
                 ];
                 localStorage.setItem('uin_users', JSON.stringify(dummyUsers));
             }
             if (!localStorage.getItem('uin_attendance')) {
                 const dummyAttendance = [
-                    {id: '1', userId: 'USR019', fullName: 'Maulida', date: '2026-07-12', checkIn: '07:49:20', checkOut: '16:01:25', status: 'Tepat Waktu', notes: 'Hadir Pagi', tasksCompleted: 'Halaman Gedung, Trotoar dan Jalan Depan Pusat Pengembangan Bahasa'},
-                    {id: '2', userId: 'USR031', fullName: 'Teuku Reza Aulia', date: '2026-07-12', checkIn: '08:05:39', checkOut: '16:12:47', status: 'Terlambat', notes: 'Hadir', tasksCompleted: 'UPT. Percetakan'}
+                    { id: '1', userId: 'USR019', fullName: 'Maulida', date: '2026-07-12', checkIn: '07:49:20', checkOut: '16:01:25', status: 'Tepat Waktu', notes: 'Hadir Pagi', tasksCompleted: 'Halaman Gedung, Trotoar dan Jalan Depan Pusat Pengembangan Bahasa' },
+                    { id: '2', userId: 'USR031', fullName: 'Teuku Reza Aulia', date: '2026-07-12', checkIn: '08:05:39', checkOut: '16:12:47', status: 'Terlambat', notes: 'Hadir', tasksCompleted: 'UPT. Percetakan' }
                 ];
                 localStorage.setItem('uin_attendance', JSON.stringify(dummyAttendance));
             }
@@ -3141,7 +3159,7 @@
                             showToast('Gagal: NIP / Username sudah ada di database!', 'error');
                             return;
                         }
-                        users.push({userId, username, password, fullName, role: 'user', department, assignedTasks});
+                        users.push({ userId, username, password, fullName, role: 'user', department, assignedTasks });
                         showToast('Petugas berhasil ditambahkan!');
                     } else {
                         const idx = users.findIndex(u => u.userId === userId);
@@ -3771,7 +3789,7 @@
                     })
                     .getSettings();
             } else {
-                const settings = JSON.parse(localStorage.getItem('uin_settings')) || {announcementText: ''};
+                const settings = JSON.parse(localStorage.getItem('uin_settings')) || { announcementText: '' };
                 document.getElementById('setting-announcement').value = settings.announcementText;
             }
         }
@@ -3809,7 +3827,7 @@
                     })
                     .getSettings();
             } else {
-                const settings = JSON.parse(localStorage.getItem('uin_settings')) || {checkInTarget: '08:00:00', checkOutTarget: '16:00:00'};
+                const settings = JSON.parse(localStorage.getItem('uin_settings')) || { checkInTarget: '08:00:00', checkOutTarget: '16:00:00' };
                 document.getElementById('setting-checkin').value = settings.checkInTarget;
                 document.getElementById('setting-checkout').value = settings.checkOutTarget;
                 applyLoginBackground(settings.loginBackgroundUrl);

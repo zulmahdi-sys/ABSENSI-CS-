@@ -184,6 +184,7 @@ function validateCampusLocation_(location) {
 }
 
 const DATABASE_SPREADSHEET_ID = '1nCWgXSgX-PhjOtmQxLPj95Op8z83OoPfqgFCzCkPtlM';
+const LOGIN_BACKGROUND_FOLDER_ID = '1A3dD0bykbWsV6wCx49uIW-TodLVt0uSv';
 
 function getDb() {
   return SpreadsheetApp.openById(DATABASE_SPREADSHEET_ID);
@@ -765,7 +766,9 @@ function saveLoginBackground(imageData, username, password) {
     const oldFileId = getSettings().loginBackgroundFileId || '';
     const fileName = 'UIN-Absensi-Login-Background-' + new Date().getTime() + '.jpg';
     newFile = folder.createFile(Utilities.newBlob(imageBytes, 'image/jpeg', fileName));
-    newFile.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+    if (folder.getSharingAccess() !== DriveApp.Access.ANYONE_WITH_LINK) {
+      newFile.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+    }
 
     const imageUrl = 'https://drive.google.com/uc?export=view&id=' + newFile.getId();
     setSettingValue_('loginBackgroundFileId', newFile.getId());
@@ -781,8 +784,9 @@ function saveLoginBackground(imageData, username, password) {
         Logger.log('Gambar unggahan gagal dibersihkan: ' + String(cleanupError));
       }
     }
-    Logger.log('Gagal menyimpan latar login: ' + String(error));
-    return { success: false, message: 'Gagal menyimpan gambar. Periksa izin Google Drive dan coba lagi.' };
+    const errorMessage = String(error && error.message ? error.message : error);
+    Logger.log('Gagal menyimpan latar login: ' + errorMessage);
+    return { success: false, message: 'Gagal menyimpan gambar: ' + errorMessage };
   }
 }
 
@@ -806,18 +810,27 @@ function clearLoginBackground(username, password) {
 
 function getLoginBackgroundFolder_() {
   const properties = PropertiesService.getScriptProperties();
-  const folderId = properties.getProperty('UIN_LOGIN_BACKGROUND_FOLDER_ID');
-  if (folderId) {
-    try {
-      return DriveApp.getFolderById(folderId);
-    } catch (error) {
-      Logger.log('Folder latar login tidak ditemukan; membuat folder baru.');
-    }
+  try {
+    const folder = DriveApp.getFolderById(LOGIN_BACKGROUND_FOLDER_ID);
+    folder.getName();
+    properties.setProperty('UIN_LOGIN_BACKGROUND_FOLDER_ID', LOGIN_BACKGROUND_FOLDER_ID);
+    return folder;
+  } catch (error) {
+    throw new Error(
+      'Akun pemilik deployment Apps Script tidak dapat mengakses folder Drive. ' +
+      'Bagikan folder kepada akun tersebut sebagai Editor. Detail: ' +
+      String(error && error.message ? error.message : error)
+    );
   }
+}
 
-  const folder = DriveApp.createFolder('UIN Absensi Login Backgrounds');
-  properties.setProperty('UIN_LOGIN_BACKGROUND_FOLDER_ID', folder.getId());
-  return folder;
+function verifyLoginBackgroundFolderAccess() {
+  const folder = getLoginBackgroundFolder_();
+  return {
+    success: true,
+    message: 'Akses folder Drive berhasil.',
+    folderName: folder.getName()
+  };
 }
 
 function setSettingValue_(key, value) {
